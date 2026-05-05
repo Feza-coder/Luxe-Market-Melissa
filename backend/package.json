@@ -1,0 +1,12 @@
+{
+  "name": "luxe-market-api",
+  "version": "1.0.0",
+  "description": "Simple E-Commerce REST API — Assignment 4: Server-Side Programming",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "author": "Student",
+  "license": "ISC"
+}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LUXE MARKET — Premium E-Commerce</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">LUXE<span>MARKET</span></div>
+      <nav>
+        <a href="#" class="nav-link active" data-page="shop">Shop</a>
+        <a href="#" class="nav-link" data-page="add">Add Product</a>
+        <a href="#" class="nav-link" data-page="cart">Cart <span id="cart-count" class="badge">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PAGES -->
+  <main>
+
+    <!-- ===== PAGE: SHOP ===== -->
+    <section id="page-shop" class="page active">
+      <div class="hero">
+        <div class="hero-text">
+          <p class="hero-eyebrow">Curated Collection</p>
+          <h1>Discover<br/><em>Exceptional</em><br/>Products</h1>
+          <p class="hero-sub">Premium goods, thoughtfully selected.</p>
+        </div>
+        <div class="hero-accent"></div>
+      </div>
+
+      <div class="shop-controls">
+        <input type="text" id="search-input" class="search-box" placeholder="Search products…"/>
+        <select id="category-filter" class="filter-select">
+          <option value="">All Categories</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Clothing">Clothing</option>
+          <option value="Books">Books</option>
+          <option value="Home">Home</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div id="products-grid" class="products-grid">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Loading products…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE: ADD PRODUCT (Assignment 1) ===== -->
+    <section id="page-add" class="page">
+      <div class="form-page">
+        <div class="form-header">
+          <p class="form-eyebrow">Assignment 1 — JS Fundamentals</p>
+          <h2>Add New Product</h2>
+          <p class="form-sub">Fill in the details below to list a new product.</p>
+        </div>
+
+        <form id="add-product-form" novalidate>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="p-name">Product Name <span class="req">*</span></label>
+              <input type="text" id="p-name" placeholder="e.g. Wireless Headphones"/>
+              <span class="error-msg" id="err-name"></span>
+            </div>
+
+            <div class="field">
+              <label for="p-price">Price (USD) <span class="req">*</span></label>
+              <input type="number" id="p-price" placeholder="0.00" min="0" step="0.01"/>
+              <span class="error-msg" id="err-price"></span>
+            </div>
+
+            <div class="field">
+              <label for="p-category">Category <span class="req">*</span></label>
+              <select id="p-category">
+                <option value="">Select category…</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Books">Books</option>
+                <option value="Home">Home</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="error-msg" id="err-category"></span>
+            </div>
+
+            <div class="field full">
+              <label for="p-desc">Description <span class="req">*</span></label>
+              <textarea id="p-desc" rows="4" placeholder="Describe your product…"></textarea>
+              <span class="error-msg" id="err-desc"></span>
+            </div>
+
+            <div class="field">
+              <label for="p-stock">Stock Quantity <span class="req">*</span></label>
+              <input type="number" id="p-stock" placeholder="1" min="0"/>
+              <span class="error-msg" id="err-stock"></span>
+            </div>
+
+            <div class="field">
+              <label for="p-email">Seller Email <span class="req">*</span></label>
+              <input type="email" id="p-email" placeholder="seller@email.com"/>
+              <span class="error-msg" id="err-email"></span>
+            </div>
+          </div>
+
+          <div id="form-success" class="form-success hidden">
+            ✓ Product added successfully!
+          </div>
+
+          <button type="submit" class="btn-primary" id="submit-btn">
+            <span>List Product</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== PAGE: CART / CHECKOUT ===== -->
+    <section id="page-cart" class="page">
+      <div class="form-page">
+        <div class="form-header">
+          <p class="form-eyebrow">Your Selection</p>
+          <h2>Cart &amp; Checkout</h2>
+        </div>
+
+        <div id="cart-empty" class="cart-empty hidden">
+          <p>Your cart is empty. <a href="#" data-page="shop" class="nav-link inline">Browse products →</a></p>
+        </div>
+
+        <div id="cart-items"></div>
+
+        <div id="cart-summary" class="cart-summary hidden">
+          <div class="summary-row">
+            <span>Subtotal</span><span id="subtotal">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Tax (16%)</span><span id="tax">$0.00</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span><span id="total">$0.00</span>
+          </div>
+
+          <form id="checkout-form" novalidate>
+            <div class="form-grid" style="margin-top:2rem">
+              <div class="field full">
+                <label for="c-name">Full Name <span class="req">*</span></label>
+                <input type="text" id="c-name" placeholder="Jane Doe"/>
+                <span class="error-msg" id="err-cname"></span>
+              </div>
+              <div class="field full">
+                <label for="c-email">Email <span class="req">*</span></label>
+                <input type="email" id="c-email" placeholder="jane@example.com"/>
+                <span class="error-msg" id="err-cemail"></span>
+              </div>
+              <div class="field full">
+                <label for="c-address">Delivery Address <span class="req">*</span></label>
+                <input type="text" id="c-address" placeholder="123 Main St, City"/>
+                <span class="error-msg" id="err-caddress"></span>
+              </div>
+            </div>
+            <div id="checkout-success" class="form-success hidden">
+              ✓ Order placed! Thank you for your purchase.
+            </div>
+            <button type="submit" class="btn-primary">Place Order</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PRODUCT MODAL -->
+  <div id="product-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
